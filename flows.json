@@ -1,0 +1,564 @@
+[
+    {
+        "id": "19a71c6c38bbc0d2",
+        "type": "tab",
+        "label": "Flujo 13 - Corregido",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "6fb090485e73be15",
+        "type": "inject",
+        "z": "19a71c6c38bbc0d2",
+        "name": "Simular Entrada (+1 coche)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "7fe007703cd27d60",
+                "a6f2820a8740494f"
+            ]
+        ]
+    },
+    {
+        "id": "8b1c6c3acde8a112",
+        "type": "inject",
+        "z": "19a71c6c38bbc0d2",
+        "name": "Simular Salida (-1 coche)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 160,
+        "y": 140,
+        "wires": [
+            [
+                "69a658f94ae17371",
+                "6b6976186a152732"
+            ]
+        ]
+    },
+    {
+        "id": "7fe007703cd27d60",
+        "type": "s7 out",
+        "z": "19a71c6c38bbc0d2",
+        "endpoint": "b99e92a7371fb427",
+        "variable": "+1",
+        "name": "Escribir M100.0 (Entrada)",
+        "x": 420,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "69a658f94ae17371",
+        "type": "s7 out",
+        "z": "19a71c6c38bbc0d2",
+        "endpoint": "b99e92a7371fb427",
+        "variable": "-1",
+        "name": "Escribir M100.1 (Salida)",
+        "x": 420,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "a6f2820a8740494f",
+        "type": "delay",
+        "z": "19a71c6c38bbc0d2",
+        "name": "Delay 200ms",
+        "pauseType": "delay",
+        "timeout": "200",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "outputs": 1,
+        "x": 420,
+        "y": 60,
+        "wires": [
+            [
+                "e0f5fc8b733926bc"
+            ]
+        ]
+    },
+    {
+        "id": "6b6976186a152732",
+        "type": "delay",
+        "z": "19a71c6c38bbc0d2",
+        "name": "Delay 200ms",
+        "pauseType": "delay",
+        "timeout": "200",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "outputs": 1,
+        "x": 420,
+        "y": 180,
+        "wires": [
+            [
+                "7eb930f352527af6"
+            ]
+        ]
+    },
+    {
+        "id": "e0f5fc8b733926bc",
+        "type": "change",
+        "z": "19a71c6c38bbc0d2",
+        "name": "Set false",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "false",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 60,
+        "wires": [
+            [
+                "80b702ad5c4998ce"
+            ]
+        ]
+    },
+    {
+        "id": "7eb930f352527af6",
+        "type": "change",
+        "z": "19a71c6c38bbc0d2",
+        "name": "Set false",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "false",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 180,
+        "wires": [
+            [
+                "f8c4c5894627f3a5"
+            ]
+        ]
+    },
+    {
+        "id": "80b702ad5c4998ce",
+        "type": "s7 out",
+        "z": "19a71c6c38bbc0d2",
+        "endpoint": "b99e92a7371fb427",
+        "variable": "+1",
+        "name": "Reset M100.0",
+        "x": 830,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "f8c4c5894627f3a5",
+        "type": "s7 out",
+        "z": "19a71c6c38bbc0d2",
+        "endpoint": "b99e92a7371fb427",
+        "variable": "-1",
+        "name": "Reset M100.1",
+        "x": 830,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "94fe9326a0e6830d",
+        "type": "websocket in",
+        "z": "19a71c6c38bbc0d2",
+        "name": "WS Receive (Comandos Web)",
+        "server": "ws_parking_server",
+        "client": "",
+        "x": 130,
+        "y": 260,
+        "wires": [
+            [
+                "45df7dfa948d5fba"
+            ]
+        ]
+    },
+    {
+        "id": "45df7dfa948d5fba",
+        "type": "function",
+        "z": "19a71c6c38bbc0d2",
+        "name": "Procesar Comandos desde Web",
+        "func": "try {\n    let command = JSON.parse(msg.payload);\n    \n    if (command.action === 'force_plc') {\n        let value = parseInt(command.value);\n        \n        if (isNaN(value) || value < 0 || value > 100) {\n            node.error('Valor fuera de rango: ' + value);\n            return null;\n        }\n        \n        msg.payload = value;\n        \n        node.status({\n            fill: \"yellow\",\n            shape: \"dot\",\n            text: `Forzar contador PLC: ${value} coches`\n        });\n        \n        return msg;\n    }\n    \n} catch (e) {\n    node.error('Error procesando comando: ' + e);\n    return null;\n}",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "x": 400,
+        "y": 260,
+        "wires": [
+            [
+                "cb7c95037af26108",
+                "47600e9118a62949"
+            ]
+        ]
+    },
+    {
+        "id": "cb7c95037af26108",
+        "type": "s7 out",
+        "z": "19a71c6c38bbc0d2",
+        "endpoint": "b99e92a7371fb427",
+        "variable": "",
+        "name": "Escribir DB1.DBD4 (Contador)",
+        "x": 680,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "47600e9118a62949",
+        "type": "debug",
+        "z": "19a71c6c38bbc0d2",
+        "name": "Debug Escritura",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "65aa70bcdb0ca286",
+        "type": "s7 in",
+        "z": "19a71c6c38bbc0d2",
+        "endpoint": "b99e92a7371fb427",
+        "mode": "single",
+        "variable": "CONTADOR",
+        "diff": true,
+        "name": "Leer DB1.DBD4 (Plazas Ocupadas)",
+        "x": 160,
+        "y": 400,
+        "wires": [
+            [
+                "227af8eafc93f6ba",
+                "52c1805d1f38a676"
+            ]
+        ]
+    },
+    {
+        "id": "227af8eafc93f6ba",
+        "type": "function",
+        "z": "19a71c6c38bbc0d2",
+        "name": "Procesar Plazas del PLC",
+        "func": "let plazasOcupadas = parseInt(msg.payload);\nconst MAX_PLAZAS = 100;\n\nif (isNaN(plazasOcupadas)) plazasOcupadas = 0;\nif (plazasOcupadas < 0) plazasOcupadas = 0;\nif (plazasOcupadas > MAX_PLAZAS) plazasOcupadas = MAX_PLAZAS;\n\nconst plazasLibres = MAX_PLAZAS - plazasOcupadas;\nconst porcentaje = (plazasOcupadas / MAX_PLAZAS * 100).toFixed(1);\n\nlet estado, color;\nif (plazasOcupadas >= 100) {\n    estado = 'COMPLETO';\n    color = 'red';\n} else if (plazasOcupadas >= 90) {\n    estado = 'CASI LLENO';\n    color = 'orange';\n} else {\n    estado = 'DISPONIBLE';\n    color = 'green';\n}\n\nnode.status({\n    fill: color,\n    shape: \"dot\",\n    text: `${estado} | ${plazasOcupadas}/${MAX_PLAZAS} (${porcentaje}%)`\n});\n\n// CAMBIO CRÍTICO: Añadir source='plc' para que el HTML sepa que viene del PLC\nmsg.payload = JSON.stringify({\n    source: 'plc',\n    plazas_ocupadas: plazasOcupadas,\n    plazas_libres: plazasLibres,\n    plazas_totales: MAX_PLAZAS,\n    porcentaje_ocupacion: parseFloat(porcentaje),\n    estado: estado,\n    color: color,\n    plc_status: 'connected',\n    timestamp: new Date().toISOString()\n});\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "x": 440,
+        "y": 400,
+        "wires": [
+            [
+                "d8e16c7d97b96303",
+                "a629ca52f97a2097"
+            ]
+        ]
+    },
+    {
+        "id": "d8e16c7d97b96303",
+        "type": "websocket out",
+        "z": "19a71c6c38bbc0d2",
+        "name": "WS Send (Estado a Web)",
+        "server": "ws_parking_server",
+        "client": "",
+        "x": 710,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "a629ca52f97a2097",
+        "type": "debug",
+        "z": "19a71c6c38bbc0d2",
+        "name": "Debug Plazas PLC",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 710,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "8526682c245c8775",
+        "type": "comment",
+        "z": "19a71c6c38bbc0d2",
+        "name": "ENTRADAS Y SALIDAS DE VEHÍCULOS - CORREGIDO",
+        "info": "Ahora los pulsos se conectan correctamente:\n1. Inject activa AMBOS: escritura Y delay\n2. Después de 200ms el delay activa el reset\n3. Esto asegura que la marca vuelve a 0",
+        "x": 210,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "f4d10eea5a3798fa",
+        "type": "comment",
+        "z": "19a71c6c38bbc0d2",
+        "name": "FORZADO DIRECTO DEL CONTADOR",
+        "info": "Recibe comandos desde la interfaz web para\nforzar DIRECTAMENTE el valor del contador.",
+        "x": 160,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "e860a4a3c1b8c92f",
+        "type": "comment",
+        "z": "19a71c6c38bbc0d2",
+        "name": "LECTURA DEL CONTADOR - POLLING CONTINUO",
+        "info": "CAMBIO IMPORTANTE:\n- diff: false (envía SIEMPRE, no solo cuando cambia)\n- Esto permite que la web sincronice al arrancar\n- El JSON incluye source='plc' para identificación",
+        "x": 200,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "52c1805d1f38a676",
+        "type": "debug",
+        "z": "19a71c6c38bbc0d2",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 430,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "4886b93c3fdd5d64",
+        "type": "function",
+        "z": "19a71c6c38bbc0d2",
+        "name": "function 1",
+        "func": "let capacidad = msg.payload; //Pasamos el msg.payload que recibe a una variable\n\nlet tzoffset = (new Date()).getTimezoneOffset()*60000; //offset en ms\nlet fecha = (new Date(Date.now() - tzoffset)).toISOString().slice(0, -1);\n\nmsg.topic = \"INSERT INTO garage VALUES('\"+fecha+\"', '\"+capacidad+\"')\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 540,
+        "wires": [
+            [
+                "9a6cf7b43a894427"
+            ]
+        ]
+    },
+    {
+        "id": "9a6cf7b43a894427",
+        "type": "mysql",
+        "z": "19a71c6c38bbc0d2",
+        "mydb": "ff982fbaac32ddc6",
+        "name": "",
+        "x": 690,
+        "y": 540,
+        "wires": [
+            [
+                "5e954079042bed08"
+            ]
+        ]
+    },
+    {
+        "id": "5e954079042bed08",
+        "type": "debug",
+        "z": "19a71c6c38bbc0d2",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 890,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "3431bcf9117459bf",
+        "type": "s7 in",
+        "z": "19a71c6c38bbc0d2",
+        "endpoint": "b99e92a7371fb427",
+        "mode": "single",
+        "variable": "CONTADOR",
+        "diff": false,
+        "name": "Leer DB1.DBD4 (Plazas Ocupadas)",
+        "x": 150,
+        "y": 540,
+        "wires": [
+            [
+                "4886b93c3fdd5d64"
+            ]
+        ]
+    },
+    {
+        "id": "6f27d4a9650fbcbf",
+        "type": "inject",
+        "z": "19a71c6c38bbc0d2",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "10",
+        "payloadType": "num",
+        "x": 150,
+        "y": 620,
+        "wires": [
+            [
+                "4886b93c3fdd5d64"
+            ]
+        ]
+    },
+    {
+        "id": "d288235a4b4ffa68",
+        "type": "inject",
+        "z": "19a71c6c38bbc0d2",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "20",
+        "payloadType": "num",
+        "x": 170,
+        "y": 660,
+        "wires": [
+            [
+                "4886b93c3fdd5d64"
+            ]
+        ]
+    },
+    {
+        "id": "b99e92a7371fb427",
+        "type": "s7 endpoint",
+        "transport": "iso-on-tcp",
+        "address": "192.168.0.1",
+        "port": "102",
+        "rack": "0",
+        "slot": "1",
+        "localtsaphi": "01",
+        "localtsaplo": "00",
+        "remotetsaphi": "01",
+        "remotetsaplo": "00",
+        "connmode": "rack-slot",
+        "adapter": "",
+        "busaddr": 2,
+        "cycletime": 1000,
+        "timeout": 2000,
+        "name": "plc2",
+        "vartable": [
+            {
+                "addr": "DB1,INT4",
+                "name": "contador"
+            },
+            {
+                "addr": "M100.0",
+                "name": "+1"
+            },
+            {
+                "addr": "M100.1",
+                "name": "-1"
+            }
+        ]
+    },
+    {
+        "id": "ws_parking_server",
+        "type": "websocket-listener",
+        "path": "/ws/parking",
+        "wholemsg": "false"
+    },
+    {
+        "id": "ff982fbaac32ddc6",
+        "type": "MySQLdatabase",
+        "name": "garage",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "pruebas_db",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "f1f92e8c59d5d83a",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-s7": "3.1.0",
+            "node-red-node-mysql": "2.0.0"
+        }
+    }
+]
